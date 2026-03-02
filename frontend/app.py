@@ -6,6 +6,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import requests
 import streamlit as st
+import streamlit.components.v1 as components
 
 API_URL = os.environ.get(
     "CONTRACT_ANALYTICS_API_URL", "http://localhost:8000/api/v1"
@@ -96,6 +97,53 @@ page = st.sidebar.radio(
         "Export Reports",
     ],
 )
+
+# Shutdown button at bottom of sidebar
+st.sidebar.divider()
+if st.sidebar.button("Shutdown", type="secondary", use_container_width=True):
+    try:
+        requests.post(f"{API_URL}/shutdown", timeout=5)
+    except Exception:
+        pass
+    # Replace the entire page with a shutdown message and disable
+    # Streamlit's reconnection attempts so the "connection error" toast
+    # never appears.
+    components.html(
+        """
+        <style>
+            /* Hide everything Streamlit renders behind this overlay */
+            :root { background: #0e1117; }
+        </style>
+        <script>
+            // Take over the parent page
+            const doc = window.parent.document;
+
+            // Stop Streamlit's WebSocket reconnection loop
+            try {
+                const ws = doc.querySelector('iframe')
+                    ?.contentWindow?.WebSocket;
+                if (ws) { ws.prototype.send = function(){}; }
+            } catch(e) {}
+
+            // Replace the visible page content
+            doc.body.style.cssText =
+                'margin:0; display:flex; align-items:center; ' +
+                'justify-content:center; height:100vh; ' +
+                'background:#0e1117; font-family:Source Sans Pro,sans-serif;';
+            doc.body.innerHTML = `
+                <div style="text-align:center; color:#fafafa;">
+                    <h1 style="font-size:2rem; margin-bottom:0.5rem;">
+                        Contract Analytics has been shut down.
+                    </h1>
+                    <p style="color:#888; font-size:1.1rem;">
+                        All services stopped. You can close this tab.
+                    </p>
+                </div>`;
+        </script>
+        """,
+        height=0,
+    )
+    st.stop()
 
 
 # ---------------------------------------------------------------------------

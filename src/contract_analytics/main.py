@@ -1,5 +1,8 @@
 """FastAPI application entry point."""
 
+import os
+import signal
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -103,3 +106,24 @@ def health_check():
 def get_term_types():
     """Return the list of valid term types and subtypes."""
     return VALID_TERM_TYPES
+
+
+@app.post("/api/v1/shutdown")
+def shutdown():
+    """Gracefully shut down the API and all related services.
+
+    Sends SIGTERM to the process group after a short delay so the
+    response can be returned first. The start.sh trap handles cleanup
+    of both the API and frontend processes.
+    """
+    def _shutdown():
+        try:
+            # Signal the entire process group (start.sh + children)
+            os.killpg(os.getpgrp(), signal.SIGTERM)
+        except ProcessLookupError:
+            # Fallback: just kill this process
+            os.kill(os.getpid(), signal.SIGTERM)
+
+    # Delay to allow the HTTP response to be sent
+    threading.Timer(1.0, _shutdown).start()
+    return {"status": "shutting_down"}

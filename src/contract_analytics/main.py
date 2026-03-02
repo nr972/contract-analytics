@@ -62,12 +62,16 @@ async def lifespan(app: FastAPI):
 
     Base.metadata.create_all(bind=engine)
 
-    # Seed default playbook targets
-    from contract_analytics.services.seed import seed_default_targets
+    # Seed default playbook targets and sample contracts
+    from contract_analytics.services.seed import (
+        seed_default_targets,
+        seed_sample_contracts,
+    )
 
     db = SessionLocal()
     try:
         seed_default_targets(db)
+        seed_sample_contracts(db)
     finally:
         db.close()
 

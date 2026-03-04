@@ -54,4 +54,4 @@ echo ============================================
 echo.
 
 :: Start Streamlit frontend (foreground)
-python -m streamlit run frontend/app.py --server.port %FRONTEND_PORT% --server.address 127.0.0.1 --server.headless false
+python -m streamlit run ca_frontend/app.py --server.port %FRONTEND_PORT% --server.address 127.0.0.1 --server.headless false

@@ -61,7 +61,7 @@ contract-analytics/
 │       │   ├── parsing.py       # PDF/Word document parsing
 │       │   └── analytics.py     # Aggregation and analysis
 │       └── utils/               # Shared utilities
-├── frontend/
+├── ca_frontend/
 │   └── app.py                   # Streamlit application
 ├── tests/
 ├── data/
@@ -122,7 +122,7 @@ contract-analytics/
 uvicorn src.contract_analytics.main:app --reload --port 8000
 
 # Run Streamlit frontend
-streamlit run frontend/app.py
+streamlit run ca_frontend/app.py
 
 # Run both (via startup script)
 ./start.sh

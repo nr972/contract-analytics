@@ -71,7 +71,7 @@ contract-analytics/
 │   ├── schemas/               # Pydantic schemas
 │   ├── services/              # Business logic
 │   └── api/v1/                # API routers
-├── frontend/app.py            # Streamlit UI
+├── ca_frontend/app.py            # Streamlit UI
 ├── tests/                     # pytest tests
 ├── scripts/                   # Utilities
 │   └── generate_sample_contracts.py

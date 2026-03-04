@@ -20,7 +20,7 @@ for i in $(seq 1 30); do
 done
 
 # Start Streamlit (foreground)
-exec streamlit run frontend/app.py \
+exec streamlit run ca_frontend/app.py \
     --server.port "${PORT:-8501}" \
     --server.address 0.0.0.0 \
     --server.headless true \

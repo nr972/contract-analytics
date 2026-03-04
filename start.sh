@@ -72,7 +72,7 @@ echo "============================================"
 echo ""
 
 # Start Streamlit frontend
-"$PYTHON" -m streamlit run frontend/app.py \
+"$PYTHON" -m streamlit run ca_frontend/app.py \
     --server.port "$FRONTEND_PORT" \
     --server.address 127.0.0.1 \
     --server.headless false &
